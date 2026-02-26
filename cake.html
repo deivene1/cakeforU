@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Special Surprise For You</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-pink: #ff85a2;
+            --secondary-pink: #fbb1bd;
+            --dark-pink: #f25c7e;
+            --cream: #fff9ec;
+            --candle-color: #6a4c93;
+        }
+
+        body {
+            background: linear-gradient(-45deg, #fce4ec, skyblue, skyblue, skyblue);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Message Styling */
+        .card {
+            background: rgba(255, 255, 255, 0.4);
+            backdrop-filter: blur(10px);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            margin-bottom: 60px;
+            border: 1px solid rgba(255,255,255,0.5);
+            transition: transform 0.3s ease;
+        }
+
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            color: var(--dark-pink);
+            font-size: 3rem;
+            margin: 0;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        
+        .cake-wrapper {
+            position: relative;
+            cursor: pointer;
+        }
+
+        .cake {
+            position: relative;
+            width: 280px;
+            height: 180px;
+            background: var(--primary-pink);
+            border-radius: 50% / 20%;
+            box-shadow: 0 15px 0 var(--dark-pink);
+            display: flex;
+            justify-content: center;
+        }
+
+       
+        .cake::before {
+            content: "";
+            position: absolute;
+            top: -20px;
+            width: 100%;
+            height: 80px;
+            background: var(--cream);
+            border-radius: 50%;
+            z-index: 2;
+            box-shadow: inset 0 -5px 10px rgba(0,0,0,0.05);
+        }
+
+        /* Elegant Drips */
+        .drip-container {
+            position: absolute;
+            top: 30px;
+            width: 100%;
+            display: flex;
+            justify-content: space-evenly;
+            z-index: 1;
+        }
+
+        .drip {
+            width: 35px;
+            background: var(--cream);
+            border-radius: 0 0 20px 20px;
+            box-shadow: 0 5px 5px rgba(0,0,0,0.05);
+        }
+
+        /* Candles */
+        .candles {
+            position: absolute;
+            top: -45px;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            z-index: 10;
+        }
+
+        .candle {
+            width: 12px;
+            height: 60px;
+            background: linear-gradient(to bottom, var(--candle-color), #482c6d);
+            border-radius: 5px;
+            position: relative;
+        }
+
+        .flame {
+            position: absolute;
+            top: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 16px;
+            height: 26px;
+            background: radial-gradient(circle, #fff700 0%, #ff8c00 70%, #ff4500 100%);
+            border-radius: 50% 50% 20% 20%;
+            box-shadow: 0 0 20px rgba(255, 165, 0, 0.8);
+            animation: flicker 0.6s infinite ease-in-out;
+            transition: opacity 0.5s ease, transform 0.5s ease;
+        }
+
+        @keyframes flicker {
+            0%, 100% { transform: translateX(-50%) scale(1) rotate(-1deg); }
+            50% { transform: translateX(-50%) scale(1.1) rotate(1deg); }
+        }
+
+        .flame.out {
+            opacity: 0;
+            transform: translateX(-50%) scale(0) translateY(-10px);
+        }
+
+        /* Interactive Elements */
+        .status-badge {
+            margin-top: 40px;
+            background: white;
+            padding: 10px 25px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            color: var(--dark-pink);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            font-weight: 600;
+        }
+
+        .mic-icon {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.2); opacity: 0.7; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        /* Hidden Surprise Text */
+        #surprise-msg {
+            display: none;
+            margin-top: 20px;
+            font-size: 1.2rem;
+            color: #444;
+            max-width: 80%;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <h1>Happy Birthday, Love!</h1>
+    </div>
+
+    <div class="cake-wrapper" onclick="startMic()">
+        <div class="cake">
+            <div class="drip-container">
+                <div class="drip" style="height: 40px;"></div>
+                <div class="drip" style="height: 65px;"></div>
+                <div class="drip" style="height: 45px;"></div>
+                <div class="drip" style="height: 75px;"></div>
+                <div class="drip" style="height: 50px;"></div>
+            </div>
+            
+            <div class="candles">
+                <div class="candle"><div class="flame"></div></div>
+                <div class="candle"><div class="flame"></div></div>
+                <div class="candle"><div class="flame"></div></div>
+            </div>
+        </div>
+    </div>
+
+    <div id="status-container">
+        <div class="mic-icon">🎤</div>
+        <div class="status-badge" id="status-text">Click the cake to enable your mic and blow!</div>
+    </div>
+
+    <div id="surprise-msg">
+        "I hope your day is as sweet as this cake. <br> 
+        Thank you for being you! ❤️"
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+
+    <script>
+        let isBlown = false;
+        let audioContext, analyser, microphone, dataArray;
+
+        async function startMic() {
+            if (isBlown) return;
+
+            try {
+                const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+                audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                analyser = audioContext.createAnalyser();
+                microphone = audioContext.createMediaStreamSource(stream);
+                
+                analyser.fftSize = 256;
+                dataArray = new Uint8Array(analyser.frequencyBinCount);
+                microphone.connect(analyser);
+
+                document.getElementById('status-text').innerText = "Mic Active! Now, BLOW hard! 🌬️";
+                detectBlow();
+            } catch (err) {
+                alert("Please allow microphone access to blow the candles!");
+            }
+        }
+
+        function detectBlow() {
+            if (isBlown) return;
+
+            analyser.getByteFrequencyData(dataArray);
+            let volume = dataArray.reduce((a, b) => a + b) / dataArray.length;
+
+            
+            if (volume > 70) {
+                celebrate();
+            } else {
+                requestAnimationFrame(detectBlow);
+            }
+        }
+
+        function celebrate() {
+            isBlown = true;
+            
+            document.querySelectorAll('.flame').forEach(f => f.classList.add('out'));
+            
+           
+            document.getElementById('status-container').style.display = 'none';
+            document.getElementById('surprise-msg').style.display = 'block';
+            
+          
+            const duration = 3 * 1000;
+            const end = Date.now() + duration;
+
+            (function frame() {
+                confetti({
+                    particleCount: 3,
+                    angle: 60,
+                    spread: 55,
+                    origin: { x: 0 },
+                    colors: ['#ff85a2', '#fbb1bd', '#f25c7e']
+                });
+                confetti({
+                    particleCount: 3,
+                    angle: 120,
+                    spread: 55,
+                    origin: { x: 1 },
+                    colors: ['#ff85a2', '#fbb1bd', '#f25c7e']
+                });
+
+                if (Date.now() < end) {
+                    requestAnimationFrame(frame);
+                }
+            }());
+        }
+    </script>
+</body>
+</html>
